@@ -52,6 +52,9 @@ daneel -i examples/params.yaml --transit --output lightcurve.png
 # Run a random forest model
 daneel -i examples/params.yaml --detect rf
 
+# Run a Convolutional Neural Network model
+daneel -i examples/params.yaml --detect cnn
+
 # Run both detection and atmospheric analysis
 daneel -i examples/params.yaml --atmosphere
 
