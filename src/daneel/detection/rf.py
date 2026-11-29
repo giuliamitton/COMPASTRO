@@ -435,7 +435,7 @@ class RandomForest:
             n_estimators=self.n_estimators,
             max_depth=self.max_depth,
             min_samples_leaf=self.min_samples_leaf,
-            max_features=self.max_depth,
+            max_features=self.max_features,
             bootstrap=self.bootstrap,
             class_weight=self.class_weight,
             random_state=self.random_state,
