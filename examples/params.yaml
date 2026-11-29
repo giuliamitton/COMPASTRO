@@ -23,3 +23,16 @@ cnn:
   CSV_PATH: '/ca26/comp_astro_26/examples/tess_data.csv'
 classifier:
   type: [cnn, rf] #for Convolutional Neural Network and Random Forest
+dream:
+  CSV_PATH: 'tess_data.csv' # relative paths are resolved from this YAML file's folder
+  label: 1 # train on planets (1), non-planets (0) or None for all curves
+  n_samples: 2000 # each light curve is resampled onto 2000 samples...
+  image_side: 44 # ...then truncated to 44*44 = 1936 points and reshaped to 44 x 44
+  latent_dim: 100 # size of the generator's noise vector
+  epochs: 300
+  batch_size: 32
+  learning_rate: 0.0002 # Adam learning rate (both networks)
+  beta_1: 0.5 # Adam beta_1
+  n_generate: 8 # synthetic curves to generate and plot
+  random_state: 42
+  output_dir: 'dream_output' # where plots, curves and the generator are saved

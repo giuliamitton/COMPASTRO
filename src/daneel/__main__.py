@@ -1,10 +1,12 @@
 import argparse
+from pathlib import Path
 from datetime import datetime, timezone
 
 from daneel.detection import TransitModel
 from daneel.parameters import Parameters
 from daneel.detection import RandomForest
 from daneel.detection import CNN
+from daneel.dream import Dream
 
 
 def main():
@@ -24,6 +26,7 @@ def main():
 
     actions.add_argument("-d", "--detect", action="store_true", help="Run exoplanet detection")
     parser.add_argument("classifier", nargs="?", help="Sub-command or classifier like rf")
+    actions.add_argument("--dream", action="store_true", help="Train a GAN and generate synthetic transit light curves")
     actions.add_argument("-a", "--atmosphere", action="store_true", help="Run atmospheric characterisation")
     parser.add_argument("-o", "--output", default='lc.png', help="Output image for transit")
 
@@ -43,6 +46,9 @@ def main():
     elif args.detect and args.classifier == 'cnn':
         cnn = CNN(input_pars['cnn'])
         cnn.run()
+    elif args.dream:
+        dream = Dream(input_pars['dream'], base_dir=Path(args.input_file).parent)
+        dream.run()
     elif args.atmosphere:
         parser.error("atmospheric characterisation is not implemented yet; use --transit")
 
