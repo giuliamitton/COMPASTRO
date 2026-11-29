@@ -39,7 +39,7 @@ def main():
 
     if args.transit:
         transit = TransitModel(input_pars['transit'])
-        transit.plot_light_curve(args.output)
+        transit.run(args.output)
     elif args.detect and args.classifier == 'rf':
         random_forest = RandomForest(input_pars['randomforest'])
         random_forest.run()

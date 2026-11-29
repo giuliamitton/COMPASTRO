@@ -1,12 +1,12 @@
 transit:
   t0: 0.0 # time of inferior conjunction
-  per: 2.152175 # orbital period in days
-  rp: 0.12831 # planet radius (in the units of Star's radius)
-  a: 7.81 # semi-major axis (in the units of Star's radius)
-  inc: 84.49 # orbital inclination (in degrees)
-  ecc: 0.0 # eccentricity
-  w: 90.0 # longitude of periastron (in degrees)
-  u: [0.425, 0.179] # limb darkening coefficients [u1, u2]
+  per: 3.0927616 # orbital period in days
+  rp: 0.15918 # planet radius (in the units of Star's radius)
+  a: 11.65 # semi-major axis (in the units of Star's radius)
+  inc: 88.49 # orbital inclination (in degrees)
+  ecc: 0.0473 # eccentricity
+  w: 166 # longitude of periastron (in degrees)
+  u: [0.506, 0.128] # limb darkening coefficients [u1, u2]
   limb_dark: "quadratic" # limb darkening model
 randomforest:
   CSV_PATH: '/ca26/comp_astro_26/examples/tess_data.csv'

@@ -18,7 +18,7 @@ class TransitModel:
 
         self.t = np.linspace(-.06, .06, 10000)
 
-    def compute_light_curves(self):    
+    def compute_light_curve(self):    
         
         self.model_ref = batman.TransitModel(self.params, self.t)
         self.flux_ref = self.model_ref.light_curve(self.params)
@@ -39,7 +39,7 @@ class TransitModel:
         self.t_mins = self.t * 24 * 60
 
         if not hasattr(self, 'flux'):
-            self.compute_light_curves()
+            self.compute_light_curve()
 
         plt.figure(figsize=(7,4))
         plt.plot(self.t_mins, self.flux_ref, 'r', label='Reference Planet')
@@ -47,7 +47,7 @@ class TransitModel:
         plt.plot(self.t_mins, self.flux_double, 'b', label='Double-Radius Planet')
         plt.xlabel('Minutes from mid-transit')
         plt.ylabel('Normalized stellar flux')
-        plt.title('WASP-10 b "Brothers" Transit light curves')
+        plt.title('WASP-10 b: Transit light curves')
         plt.grid(alpha=0.3)
         plt.legend()
         plt.savefig(output_file)
