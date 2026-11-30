@@ -71,7 +71,7 @@ the YAML file:
 
 ```yaml
 dream:
-  CSV_PATH: 'tess_data.csv'  # training data; relative paths are resolved from the YAML file's folder
+  CSV_PATH: '/ca26/comp_astro_26/examples/tess_data.csv'  # training data; relative paths are resolved from the YAML file's folder
   label: 1                   # 1 = planets, 0 = non-planets, None = all curves
   n_samples: 2000            # light curves are resampled onto 2000 samples...
   image_side: 44             # ...truncated to 44*44 = 1936 points and reshaped to 44 x 44
