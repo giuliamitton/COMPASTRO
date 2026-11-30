@@ -21,6 +21,10 @@ randomforest:
   oob_score: True
 cnn:
   CSV_PATH: 'examples/tess_data.csv'
+  epochs: 200
+  kernel_size: 3
+  conv_layers: [64, 128, 256] # Must provide a list of exactly 3 filter counts (one per Conv1D layer)
+  dense_units: [512, 256, 128] # Must provide a list of exactly 3 unit counts (one per Dense layer)
 classifier:
   type: [cnn, rf] #for Convolutional Neural Network and Random Forest
 dream:

@@ -195,7 +195,7 @@ def load_data(csv_path='tess_data.csv', n_bins=1000):
 #=============================================================================
 #6) 1D CNN
 
-def build_simple_cnn(n_bins=1000):
+def build_simple_cnn(n_bins=1000, kernel_size=3,conv_layers=[64, 128, 256], dense_units=[512, 256, 128]):
     """Simpler CNN to prevent overfitting on small datasets."""
     print("\n" + "="*70)
     print("BUILDING SIMPLIFIED CNN")
@@ -205,27 +205,27 @@ def build_simple_cnn(n_bins=1000):
         layers.Input(shape=(n_bins, 1)),
         
         # Feature extraction
-        layers.Conv1D(64, kernel_size=3, padding='same', activation='relu'),
+        layers.Conv1D(conv_layers[0], kernel_size=kernel_size, padding='same', activation='relu'),
         layers.BatchNormalization(),
         layers.MaxPooling1D(2),
         layers.Dropout(0.3),
         
-        layers.Conv1D(128, kernel_size=3, padding='same', activation='relu'),
+        layers.Conv1D(conv_layers[1], kernel_size=kernel_size, padding='same', activation='relu'),
         layers.BatchNormalization(),
         layers.MaxPooling1D(2),
         layers.Dropout(0.3),
         
-        layers.Conv1D(256, kernel_size=3, padding='same', activation='relu'),
+        layers.Conv1D(conv_layers[2], kernel_size=kernel_size, padding='same', activation='relu'),
         layers.BatchNormalization(),
         layers.GlobalAveragePooling1D(),
         layers.Dropout(0.4),
         
         # Classification head
-        layers.Dense(512, activation='relu', kernel_regularizer=regularizers.l2(0.001)),
+        layers.Dense(dense_units[0], activation='relu', kernel_regularizer=regularizers.l2(0.001)),
         layers.Dropout(0.2),
-        layers.Dense(256, activation='relu', kernel_regularizer=regularizers.l2(0.001)),
+        layers.Dense(dense_units[1], activation='relu', kernel_regularizer=regularizers.l2(0.001)),
         layers.Dropout(0.2),
-        layers.Dense(128, activation='relu', kernel_regularizer=regularizers.l2(0.001)),
+        layers.Dense(dense_units[2], activation='relu', kernel_regularizer=regularizers.l2(0.001)),
         layers.Dropout(0.2),
         
         layers.Dense(1, activation='sigmoid')
@@ -510,13 +510,17 @@ class CNN:
     N_BINS = 1000
     def __init__(self, params_dict):
         self.csv_path = params_dict.get('CSV_PATH')
+        self.epochs = params_dict.get('epochs', 200)
+        self.kernel_size = params_dict.get('kernel_size', 3)
+        self.conv_layers = params_dict.get('conv_layers', [64,128,256])
+        self.dense_units = params_dict.get('dense_units', [512,256,128])
         
     def main(self):
         X_train, X_test, y_train, y_test, metadata_test, X_test_orig, X_err_test, scaler = load_data(
             csv_path=self.csv_path, n_bins=self.N_BINS
         )
-        model = build_simple_cnn(n_bins=self.N_BINS)
-        history = train_model(model, X_train, y_train, X_test, y_test, epochs=200)
+        model = build_simple_cnn(n_bins=self.N_BINS,kernel_size=self.kernel_size,conv_layers=self.conv_layers,dense_units=self.dense_units)
+        history = train_model(model, X_train, y_train, X_test, y_test, self.epochs)
         y_pred, y_pred_proba, threshold = evaluate_with_optimal_threshold(model, X_test, y_test)
         plot_all(y_test, y_pred, y_pred_proba, history, metadata_test, X_test, threshold,
                  X_test_orig=X_test_orig, X_err_test=X_err_test, scaler=scaler)
