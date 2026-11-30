@@ -34,8 +34,8 @@ True distribution:
   True 1: 94
 
 2) 4 STARTING LEVELS ADDED: One Conv1D layer with 32 inputs, along with a Batch Normalization, a Max Pooling and a Dropout layer.
-[[80 15]
- [13 81]]
+[[79 16]
+ [14 80]]
 
 ======================================================================
 THRESHOLD OPTIMIZATION & EVALUATION
