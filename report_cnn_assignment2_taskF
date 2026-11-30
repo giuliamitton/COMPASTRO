@@ -67,6 +67,10 @@ True distribution:
   True 0: 95
   True 1: 94
 
+3) INCREASED EPOCHS (400)
+[[80 15]
+ [13 81]]
+
 ======================================================================
 THRESHOLD OPTIMIZATION & EVALUATION
 ======================================================================
@@ -96,6 +100,10 @@ Prediction distribution (optimal threshold):
 True distribution:
   True 0: 95
   True 1: 94
+
+4) DOUBLED NEURONS
+[[79 16]
+ [12 82]]
 
 ======================================================================
 THRESHOLD OPTIMIZATION & EVALUATION
