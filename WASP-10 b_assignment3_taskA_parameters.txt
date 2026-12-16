@@ -1,0 +1,17 @@
+Planet Name: WASP-10 b
+Planet Mass (M_Jup): 3.15
+Planet Radius (R_Jup): 1.08
+Planet Impact Parameter: 0.299
+Planet Orbital Period (days): 3.0927616
+Planet Transit Duration (sec): 8017.56
+Star Temperature (K): 4713.98
+Star Radius (R_sun): 0.750341
+Star Distance from Earth (pc): 140.998
+Star apparent magnitude in K-band: 9.983
+Star Mass (M_sun): 0.754
+Star Metallicity: 0.042809
+H2O abundance: 2.67 * 10^-4
+CH4 abundance: 1.25 * 10^-8
+CO2 abundance: 3.23 * 10^-6
+CO abundance: 2.07 * 10^-4
+Contributions: Absorption, CIA ('CO2-CO2', 'CO2-CH4'), Rayleigh
