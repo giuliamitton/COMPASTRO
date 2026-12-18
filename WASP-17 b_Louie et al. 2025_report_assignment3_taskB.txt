@@ -1,0 +1,15 @@
+Planet Name: WASP-17 b
+Planet Mass (M_Jup): 0.78
+Planet Radius (R_Jup): 1.87
+Planet Orbital Period (days): 3.73543
+Planet Transit Duration (sec): 15811.2
+Star Temperature (K): 6548.0
+Star Radius (R_sun): 1.602112
+Star Distance from Earth (pc): 405.908
+Star apparent magnitude in K-band: 10.224
+Star Mass (M_sun): 1.354
+Star Metallicity: -0.07
+H2O abundance: 1.10 * 10^-3
+CH4 abundance: 9.33 * 10^-10
+CO2 abundance: 1.58 * 10^-6
+CO abundance: 1.07 * 10^-4
