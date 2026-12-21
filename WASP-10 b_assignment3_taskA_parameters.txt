@@ -10,8 +10,8 @@ Star Distance from Earth (pc): 140.998
 Star apparent magnitude in K-band: 9.983
 Star Mass (M_sun): 0.754
 Star Metallicity: 0.042809
-H2O abundance: 2.67 * 10^-4
-CH4 abundance: 1.25 * 10^-8
-CO2 abundance: 3.23 * 10^-6
-CO abundance: 2.07 * 10^-4
+H2O abundance: 5.37 * 10^-7
+CH4 abundance: 1.73 * 10^-7
+CO2 abundance: 1.47 * 10^-3
+CO abundance: 4.40 * 10^-6
 Contributions: Absorption, CIA ('CO2-CO2', 'CO2-CH4'), Rayleigh
