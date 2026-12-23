@@ -7,6 +7,7 @@ from daneel.parameters import Parameters
 from daneel.detection import RandomForest
 from daneel.detection import CNN
 from daneel.dream import Dream
+from daneel.atmosphere import RetrievalClass
 
 
 def main():
@@ -49,8 +50,10 @@ def main():
     elif args.dream:
         dream = Dream(input_pars['dream'], base_dir=Path(args.input_file).parent)
         dream.run()
-    elif args.atmosphere:
-        parser.error("atmospheric characterisation is not implemented yet; use --transit")
+    elif args.atmosphere and args.classifier == 'retrieve':
+        retrieve = RetrievalClass(input_pars['retrieval'])
+        retrieve.run(input_pars['retrieval']['Output file'])
+        
 
     finish = datetime.now(timezone.utc)
     print(f"Daneel completed in {(finish - start).total_seconds():.2f}s")

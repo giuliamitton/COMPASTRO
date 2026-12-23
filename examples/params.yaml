@@ -40,3 +40,34 @@ dream:
   n_generate: 8 # synthetic curves to generate and plot
   random_state: 42
   output_dir: 'dream_output' # where plots, curves and the generator are saved
+retrieval:
+  Observational data directorty: 'WASP-17 b_spectrum_assignment3_taskB.dat' #change if needed
+  Opacity Cross-section directory: 'path-to-opacity-files-folder' #change before running
+  CIA files directory: 'path-to-cia-files-folder' #change before running
+  Planet:
+    name: 'WASP-17 b'
+    mass: 0.780 #in Jupiter Mass
+    radius: 1.87 #in Jupiter Radii
+    semi-major axis: 0.05151 #in Au
+    period: 3.735430 #in days
+    transit duration: 4.392 #in hours
+  Star:
+    temperature: 6548.0
+    radius: 1.6021124
+    distance: 405.908
+    magnitude K: 10.224
+    mass: 1.354
+    metallicity: -0.070
+  Molecules: ['H2O', 'CH4', 'CO2', 'CO']
+  Fitting Parameters: ['planet_radius', 'T', 'H2O', 'CH4', 'CO2', 'CO']
+  Boundaries: {
+    'planet_radius': [1.5, 2,5],
+    'T': [1500., 2000.],
+    'H2O': [1.e-10, 1.e-1],
+    'CH4': [1.e-10, 1.e-1],
+    'CO2': [1.e-10, 1.e-1],
+    'CO': [1.e-10, 1.e-1]
+  }
+  Output file: 'Retrievd_spectrum_assignment3_TaskF.png'
+
+
