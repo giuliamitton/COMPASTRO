@@ -73,7 +73,7 @@ class Model:
         self.H2O=params_dict.get('H2O_abundance') 
         self.CH4=params_dict.get('CH4_abundance') 
         self.CO2=params_dict.get('CO2_abundance')
-        self.CO=params_dict.get('C0_abundance')
+        self.CO=params_dict.get('CO_abundance')
 
     def main(self):
         molecules = ['H2O', 'CH4', 'CO2', 'CO']
@@ -85,9 +85,19 @@ class Model:
         data_out = np.column_stack([binned_wlgrid, binned_depth, binned_uncertainty])
         
         np.savetxt(
-            f"{self.output_name}",
+            f"{self.output_name}.dat",
             data_out,
          header="wavelength_um transit_depth uncertainty"
         )
+        plt.figure(figsize=(7, 4))
+        plt.plot(binned_wlgrid, binned_depth)
+        plt.xscale('log')
+        plt.xlabel('Wavelength $(\mu m)$')
+        plt.ylabel('Depth')
+        plt.title(f'{self.planet_name} Synthetic spectrum')
+        plt.legend()
+        plt.grid(alpha=0.2)
+        plt.savefig(f'{self.output_name}.png')
+        
     def run(self):
         self.main()

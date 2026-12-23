@@ -86,7 +86,7 @@ model:
   metallicity: 0.0428090
   xsec_path: '/ca26/test/files/xsec'
   cia_path: '/ca26/test/files/cia' 
-  H2O_abundance: 10.e-6
-  CH4_abundance: 10.e-4
-  CO2_abundance: 10.e-5
-  C0_abundance: 10.e-7
+  H2O_abundance: 1.e-6
+  CH4_abundance: 1.e-4
+  CO2_abundance: 1.e-5
+  CO_abundance: 1.e-7
