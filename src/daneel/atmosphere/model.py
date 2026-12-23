@@ -11,14 +11,11 @@ from taurex.contributions import AbsorptionContribution, CIAContribution, Raylei
 from taurex.cia import HitranCIA
 from taurex.binning import SimpleBinner
 
-def build_atmosphere(planet, star, xsec_path, cia_path):
+
+def build_atmosphere(planet, star, xsec_path, cia_path, mol_dict):
 
     OpacityCache().set_opacity_path(xsec_path)
     CIACache().set_cia_path(cia_path)
-    
-    molecules = ['H2O', 'CH4', 'CO2', 'CO']
-    abundances = 10**(np.random.uniform(-8, -2, 4))
-    mol_dict = {molecules[i]: abundances[i] for i in range(4)}
 
     chemistry = TaurexChemistry(fill_gases=['H2', 'He'])
     for mol, ab in mol_dict.items():
@@ -73,8 +70,18 @@ class Model:
             mass=params_dict.get("mass"),
             metallicity=params_dict.get("metallicity"),
         )
+        self.H2O=params_dict.get('H2O_abundance') 
+        self.CH4=params_dict.get('CH4_abundance') 
+        self.CO2=params_dict.get('CO2_abundance')
+        self.CO=params_dict.get('C0_abundance')
+
     def main(self):
-        binned_wlgrid, binned_depth, binned_uncertainty = build_atmosphere(self.planet, self.star, self.xsec_path, self.cia_path)
+        molecules = ['H2O', 'CH4', 'CO2', 'CO']
+        abundances =[self.H2O, self.CH4, self.CO2, self.CO]
+        mol_dict = {molecules[i]: abundances[i] for i in range(4)}
+        print (mol_dict)
+
+        binned_wlgrid, binned_depth, binned_uncertainty = build_atmosphere(self.planet, self.star, self.xsec_path, self.cia_path, mol_dict)
         data_out = np.column_stack([binned_wlgrid, binned_depth, binned_uncertainty])
         
         np.savetxt(
