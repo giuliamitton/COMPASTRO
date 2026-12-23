@@ -1,10 +1,10 @@
 Planet Name: WASP-10 b
 Synthetic Planet Temperature: 1370 K
 Synthetic Planer Radius (R_Jup): 1.08
-Synthetic H2O abundance: 9.399122993489433e-07
-Synthetic CH4 abundance: 1.454761340914168e-05
-Synthetic CO2 abundance: 4.230449064247761e-06
-Synthetic CO abundance: 5.386372642713225e-06
+Synthetic H2O abundance: 1.23e-07
+Synthetic CH4 abundance: 7.00e-05
+Synthetic CO2 abundance: 8.05e-08
+Synthetic CO abundance: 2.10e-06
 -----------------
 Retrieved Planet Temperature: 1362.31 K
 Retrieved Planet Radius (R_Jup): 1.068
