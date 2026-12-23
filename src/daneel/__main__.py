@@ -8,6 +8,7 @@ from daneel.detection import RandomForest
 from daneel.detection import CNN
 from daneel.dream import Dream
 from daneel.atmosphere import RetrievalClass
+from daneel.atmosphere import Model
 
 
 def main():
@@ -53,6 +54,9 @@ def main():
     elif args.atmosphere and args.classifier == 'retrieve':
         retrieve = RetrievalClass(input_pars['retrieval'])
         retrieve.run(input_pars['retrieval']['Output file'])
+    elif args.atmosphere and args.classifier =='model':
+        model = Model(input_pars['model'])
+        model.run()
         
 
     finish = datetime.now(timezone.utc)

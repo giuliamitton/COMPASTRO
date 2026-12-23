@@ -69,5 +69,20 @@ retrieval:
     'CO': [1.e-10, 1.e-1]
   }
   Output file: 'Retrievd_spectrum_assignment3_TaskF.png'
-
-
+model:
+  output_name: 'WASP 10 b spectrum'
+  planet_name: 'WASP 10 b'
+  planet_mass: 3.15
+  planet_radius: 1.08
+  planet_sma: 0.03781
+  impact_param: 0.299
+  orbital_period: 3.0927616
+  transit_time: 8017.56
+  temperature: 4713.98
+  radius: 0.750341
+  distance: 140.998
+  magnitudeK: 9.9830
+  mass: 0.7540000
+  metallicity: 0.0428090
+  xsec_path: '/ca26/test/files/xsec'
+  cia_path: '/ca26/test/files/cia' 
